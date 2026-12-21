@@ -4,6 +4,7 @@ coverage/
 test-results/
 .vitest-attachments/
 __screenshots__/
+dist/
 docs/dist/
 docs/test-results/
 docs/playwright-report/

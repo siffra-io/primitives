@@ -27,6 +27,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "docs": "pnpm --filter @siffralabs/primitives-docs dev",
     "docs:build": "pnpm --filter @siffralabs/primitives-docs build",
     "docs:check": "pnpm --filter @siffralabs/primitives-docs check",

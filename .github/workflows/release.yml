@@ -1,0 +1,54 @@
+name: release
+
+# A tag v<version> checks that package.json carries that version, runs the checks, builds dist/ (JavaScript with
+# types) and publishes @siffralabs/primitives to npm with provenance, then makes a GitHub release.
+#
+# The first publish uses the NPM_TOKEN secret, because npm can only trust a workflow for a package that already
+# exists. After it, set up trusted publishing on npmjs.com (package Settings, Trusted publisher: GitHub Actions,
+# siffra-io/primitives, workflow release.yml, environment npm) and delete NPM_TOKEN: the same step then publishes
+# with the workflow's own identity, no token.
+#
+# Nothing publishes while the repository is private.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11
+      - name: version matches the tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version=$(node -p "require('./package.json').version")
+          test "$tag" = "$version" || { echo "::error::tag $tag, package.json $version"; exit 1; }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test
+      - run: pnpm build
+      - run: node scripts/publish-ready.mjs
+      - name: publish
+        env:
+          # Set only for the first publish; empty afterwards, when trusted publishing takes over.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
