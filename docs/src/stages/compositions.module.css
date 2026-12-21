@@ -1,0 +1,501 @@
+/* Compositions: Menu on blue (C1), Listbox / Combobox on yellow (C2). */
+
+/* ---- C1 Menu ---- */
+
+.menuArea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 80px var(--in-stage) var(--in-stage);
+  background: var(--c-blue);
+}
+
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.fileButton[data-pressed] {
+  transform: scale(0.96);
+}
+
+.fileButton[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.fileButton[aria-expanded='true'] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.hint {
+  margin-left: 16px;
+  color: var(--c-ink-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.typed {
+  position: absolute;
+  top: 80px;
+  right: 360px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The safe path's triangle, drawn while the pointer is on it. */
+.path {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.path polygon {
+  fill: var(--c-note);
+  fill-opacity: 0.14;
+  stroke: var(--c-note);
+  stroke-dasharray: 3 4;
+  stroke-width: 1.2;
+}
+
+.menuWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  padding: 8px;
+  border-radius: var(--r-panel);
+  background: var(--c-white);
+  outline: none;
+  box-shadow: var(--shadow-lift);
+  transform-origin: top left;
+  animation: menu-in var(--d-120) var(--ease-settle);
+}
+
+.menuWrap[data-closing] .menu {
+  opacity: 0;
+  transition: opacity var(--d-80) var(--ease-exit);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+/* Slides in 8 px from its parent's side. */
+.sub {
+  position: absolute;
+  left: 224px;
+  width: 168px;
+  animation: sub-in var(--d-120) var(--ease-settle);
+}
+
+@keyframes sub-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--c-ink);
+  font-size: 16px;
+  cursor: default;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* The highlight fill, faded in and out (a glide). */
+.row::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-ink);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--d-80) var(--ease-glide);
+}
+
+.row[data-highlighted],
+.row[data-lit] {
+  color: var(--c-white);
+}
+
+.row[data-highlighted]::before,
+.row[data-lit]::before {
+  opacity: 1;
+}
+
+.row[aria-disabled='true'] {
+  color: var(--c-edge);
+}
+
+/* A pick flashes once, then the menu closes. */
+.row[data-flash]::before {
+  animation: flash var(--d-80) linear;
+}
+
+@keyframes flash {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.sub .row[data-highlighted] {
+  color: var(--c-ink);
+}
+
+.sub .row[data-highlighted]::before {
+  border: 1.5px solid var(--c-ink);
+  background: transparent;
+}
+
+.chevron {
+  margin-left: auto;
+}
+
+/* ---- C2 Listbox / Combobox ---- */
+
+.comboArea {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 40px;
+  padding: 80px var(--in-stage) var(--in-stage);
+  background: var(--c-yellow);
+}
+
+.comboColumn {
+  position: relative;
+  flex: 1;
+  max-width: 472px;
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 72px;
+  padding: 0 64px 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 22px;
+  outline: none;
+  box-shadow: var(--shadow-rest);
+}
+
+.input:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.chevronButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.chevronButton svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--c-ink-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform var(--d-120) var(--ease-settle);
+}
+
+.chevronButton[data-open] svg {
+  transform: rotate(180deg);
+}
+
+/* Opens with a fade and an 8 px rise (120 ms, settle); never takes the field's focus. */
+.list {
+  position: absolute;
+  top: 80px;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  max-height: 264px;
+  overflow: hidden auto;
+  padding: 8px;
+  border-radius: var(--r-panel);
+  background: var(--c-white);
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity var(--d-80) var(--ease-exit),
+    transform var(--d-80) var(--ease-exit);
+  scrollbar-width: none;
+}
+
+.list[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity var(--d-120) var(--ease-settle),
+    transform var(--d-120) var(--ease-settle);
+}
+
+/* A row that stops matching collapses (120 ms, exit). */
+.optionWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--d-120) var(--ease-exit),
+    opacity var(--d-120) var(--ease-exit);
+}
+
+.optionWrap[data-out] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  height: 40px;
+  overflow: hidden;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--c-ink);
+  font-size: 16px;
+  cursor: default;
+  user-select: none;
+  isolation: isolate;
+}
+
+.optionWrap[data-out] .option {
+  height: auto;
+}
+
+.option::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-ink);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--d-80) var(--ease-glide);
+}
+
+.option b {
+  font-weight: 650;
+}
+
+.option[data-highlighted] {
+  color: var(--c-white);
+}
+
+.option[data-highlighted]::before {
+  opacity: 1;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  opacity: 0;
+}
+
+.option[data-picked] .check {
+  opacity: 1;
+}
+
+.none {
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--c-ink-3);
+  font-size: 15px;
+}
+
+.picked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.pickedTitle {
+  margin-bottom: 4px;
+  color: var(--c-ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* A pick grows in from the row (160 ms, settle); a removed one shrinks and fades (120 ms, exit). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  animation: chip-in var(--d-160) var(--ease-settle);
+  transition:
+    opacity var(--d-120) var(--ease-exit),
+    transform var(--d-120) var(--ease-exit);
+}
+
+.chip[data-solid] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.chip[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.chip[data-pressed] {
+  transform: scale(0.96);
+}
+
+.chip[data-leaving] {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px) scale(0.6);
+  }
+}
+
+/* The margin note at the stage's foot (red is for notes only). */
+.note {
+  position: absolute;
+  bottom: 24px;
+  left: var(--in-stage);
+  margin: 0;
+  color: var(--c-note);
+  font-family: var(--f-serif);
+  font-size: 20px;
+  font-style: italic;
+  pointer-events: none;
+  display: none;
+}
+
+/* ---- Small, on the landing's cards ---- */
+
+.menuArea[data-small],
+.comboArea[data-small] {
+  padding: 20px;
+}
+
+[data-small] .note {
+  display: block;
+  bottom: 16px;
+  left: 20px;
+  font-size: 16px;
+}
+
+.menuArea[data-small] .typed {
+  top: 20px;
+  right: 20px;
+}
+
+.comboArea[data-small] {
+  gap: 16px;
+}
+
+.comboArea[data-small] .input {
+  height: 56px;
+  font-size: 18px;
+}
+
+.comboArea[data-small] .chevronButton {
+  top: 8px;
+}
+
+.comboArea[data-small] .list {
+  top: 64px;
+  max-height: 176px;
+}
+
+.comboArea[data-small] .picked {
+  min-width: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .sub,
+  .chip {
+    animation-name: none;
+  }
+
+  .list,
+  .optionWrap {
+    transform: none;
+  }
+}

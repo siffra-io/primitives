@@ -22,11 +22,15 @@
     "!src/**/*.test.ts"
   ],
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p docs/tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "docs": "pnpm --filter @siffralabs/primitives-docs dev",
+    "docs:build": "pnpm --filter @siffralabs/primitives-docs build",
+    "docs:check": "pnpm --filter @siffralabs/primitives-docs check",
+    "docs:check:timing": "SOLID_TIMING=1 pnpm --filter @siffralabs/primitives-docs check --workers=1"
   },
   "peerDependencies": {
     "solid-js": "2.0.3"

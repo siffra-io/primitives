@@ -1,0 +1,90 @@
+/* Tooltip: icon buttons on black, a cream tip. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--c-ink);
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+}
+
+.slot {
+  display: contents;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 1.5px solid var(--c-paper);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-paper);
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.button svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.button[data-pressed] {
+  transform: scale(0.94);
+}
+
+.button[data-focus-visible] {
+  box-shadow:
+    0 0 0 3px var(--c-ink),
+    0 0 0 5px var(--c-paper);
+}
+
+.button[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Fixed at the window's top left: the primitive moves it next to its button. */
+.tip {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  padding: 12px 20px;
+  border-radius: 14px;
+  opacity: 0;
+  translate: 0 4px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    opacity var(--d-80) var(--ease-exit),
+    translate var(--d-80) var(--ease-exit);
+}
+
+.tip[data-state='open'] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--d-120) var(--ease-settle),
+    translate var(--d-120) var(--ease-settle);
+}
+
+.tip[data-instant] {
+  transition: none;
+}

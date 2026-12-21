@@ -1,0 +1,89 @@
+/*
+ * The site's own tokens: its palette, type and motion. Its raw values live here,
+ * once, and every other stylesheet reads them as variables.
+ */
+:root {
+  /* Colour (P6). Note red is for margin notes only. */
+  --c-paper: #efebe3;
+  --c-card: #f7f4ee;
+  --c-stage: #e5e0d5;
+  --c-ink: #141310;
+  --c-ink-2: #4a463e;
+  --c-ink-3: #6a655a;
+  --c-line: #d6d0c4;
+  --c-edge: #9f988a;
+  --c-orange: #ff5b2e;
+  --c-blue: #c9d7ff;
+  --c-yellow: #f2c94c;
+  --c-green: #bfe3c6;
+  --c-pink: #f6b8c8;
+  --c-white: #fff;
+  --c-note: #c2421b;
+  --c-veil: rgb(20 19 16 / 12%);
+  --c-veil-2: rgb(20 19 16 / 15%);
+
+  /* Type (P6): Instrument Serif for display, Geist for body and UI, Geist Mono for labels and code. */
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-sans: 'Geist Variable', system-ui, sans-serif;
+  --f-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /* Shadows (P1 .rest and .lift). */
+  --shadow-rest: 0 1px 0 rgb(20 19 16 / 6%), 0 2px 6px -2px rgb(20 19 16 / 8%);
+  --shadow-lift: 0 40px 60px -20px rgb(20 19 16 / 35%), 0 8px 16px -8px rgb(20 19 16 / 20%);
+  --ring: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-ink);
+
+  /* Sizes off the app's 8 px grid, as drawn. */
+  --r-toy: 28px;
+  --r-stage: 32px;
+  --r-box: 24px;
+  --r-panel: 20px;
+  --r-log: 16px;
+  --r-small: 14px;
+  --r-cell: 4px;
+  --pad-pill: 8px 14px;
+  --pad-chip: 6px 10px;
+  --pad-toy: 20px;
+  --pad-card: 28px;
+  --in-stage: 28px;
+  --w-log: 300px;
+  --pad-log: 14px 16px;
+  --pad-snippet: 16px 20px;
+  --pad-cell: 8px 10px 8px 0;
+  --lh-small: 20px;
+  --hover-lift: -4px;
+  --dot: 12px;
+  --gap-cell: 2px;
+  --lh-pill: 48px;
+  --pad-cta: 14px 22px;
+  --pad-tag: 4px 6px;
+  --h-mini: 28px;
+  --lh-list: 30px;
+  --dots: radial-gradient(var(--c-edge) 1px, transparent 1px);
+  --lh-code: 22px;
+
+  /* Motion (P6). Slow motion multiplies every duration by --slow (the stage sets it to 4). */
+  --slow: 1;
+  --ease-glide: cubic-bezier(0.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --d-0: 0ms;
+  --d-80: calc(80ms * var(--slow));
+  --d-120: calc(120ms * var(--slow));
+  --d-160: calc(160ms * var(--slow));
+  --d-200: calc(200ms * var(--slow));
+  --d-240: calc(240ms * var(--slow));
+  --d-320: calc(320ms * var(--slow));
+  --d-480: calc(480ms * var(--slow));
+  --d-600: calc(600ms * var(--slow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-160: calc(120ms * var(--slow));
+    --d-200: calc(120ms * var(--slow));
+    --d-240: calc(120ms * var(--slow));
+    --d-320: 0ms;
+    --d-480: 0ms;
+    --d-600: 0ms;
+  }
+}

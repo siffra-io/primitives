@@ -1,0 +1,66 @@
+/* Toggle's small examples. */
+
+.row {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-rest);
+}
+
+.mark {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.mark[data-state='on'] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.mark[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.native {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.native input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-ink);
+}
+
+.faq {
+  width: 240px;
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--c-line);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.answer {
+  min-height: 24px;
+  padding-top: 8px;
+  color: var(--c-ink-2);
+}

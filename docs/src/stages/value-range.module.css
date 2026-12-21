@@ -1,0 +1,133 @@
+/* Value range: a huge number above a track, on green. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 48px;
+  padding: 0 var(--in-stage);
+  color: var(--c-ink);
+}
+
+.number {
+  height: 168px;
+  overflow: hidden;
+  font-family: var(--f-serif);
+  font-size: 160px;
+  line-height: 168px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A stepped or jumped value rolls in, 80 ms: up when it grew, down when it shrank. A followed one just changes. */
+.digits {
+  display: block;
+}
+
+.digits[data-roll='up'] {
+  animation: roll-up var(--d-80) var(--ease-glide);
+}
+
+.digits[data-roll='down'] {
+  animation: roll-down var(--d-80) var(--ease-glide);
+}
+
+@keyframes roll-up {
+  from {
+    opacity: 0.2;
+    transform: translateY(40%);
+  }
+}
+
+@keyframes roll-down {
+  from {
+    opacity: 0.2;
+    transform: translateY(-40%);
+  }
+}
+
+/* The whole 48 px strip is the hit area; the line is drawn in its middle. */
+.track {
+  position: relative;
+  height: 48px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.track::before,
+.fill {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  content: '';
+}
+
+.track::before {
+  background: var(--c-veil-2);
+}
+
+.fill {
+  background: var(--c-ink);
+  transform: scaleX(var(--range-share, 0));
+  transform-origin: left;
+}
+
+/* A full-width holder moved by its own width × the share: the knob rides its left edge. */
+.slide {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--range-share, 0) * 100% + var(--range-over, 0px)));
+  pointer-events: none;
+}
+
+.fill,
+.slide {
+  transition: transform var(--d-120) var(--ease-glide);
+}
+
+.track[data-move='follow'] .fill,
+.track[data-move='follow'] .slide {
+  transition: none;
+}
+
+.track[data-move='key'] .fill,
+.track[data-move='key'] .slide {
+  transition-duration: var(--d-80);
+}
+
+.knob {
+  position: absolute;
+  top: 0;
+  left: -24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: var(--shadow-rest);
+  outline: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.knob[data-dragging] {
+  cursor: grabbing;
+  scale: 1.08;
+}
+
+.knob:focus-visible {
+  box-shadow: var(--ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digits {
+    animation: none;
+  }
+
+  .fill,
+  .slide {
+    transition: none;
+  }
+}
