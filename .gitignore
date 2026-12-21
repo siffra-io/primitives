@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+*.tsbuildinfo
+test-results/
+.vitest-attachments/
+__screenshots__/
