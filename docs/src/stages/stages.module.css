@@ -1,0 +1,489 @@
+/* The primitives' stages. Durations read the site's tokens, so slow motion slows them all. */
+
+/* Drag: a desk of cards. */
+
+.desk {
+  position: absolute;
+  inset: 0;
+}
+
+.slot,
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 160px;
+  border-radius: var(--r-box);
+  transform: translate(var(--x), var(--y)) rotate(var(--tilt, 0deg));
+}
+
+.slot {
+  border: 1.5px dashed var(--c-edge);
+}
+
+.slot[data-over] {
+  border-color: var(--c-ink);
+}
+
+.card {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--pad-toy);
+  font-weight: 500;
+  font-size: 15px;
+  box-shadow: var(--shadow-rest);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: scale var(--d-160) var(--ease-settle);
+}
+
+/* The lifted shadow fades in on its own layer: only transform and opacity animate (P6). */
+.card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-160) var(--ease-settle);
+}
+
+.card[data-lifted],
+.card[data-dragging] {
+  scale: 1.03;
+  cursor: grabbing;
+  transition: scale var(--d-120) var(--ease-settle);
+}
+
+.card[data-lifted]::after,
+.card[data-dragging]::after {
+  opacity: 1;
+  transition-duration: var(--d-120);
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--ring), var(--shadow-rest);
+}
+
+[data-colour='orange'] {
+  background: var(--c-orange);
+  color: var(--c-white);
+}
+
+[data-colour='blue'] {
+  background: var(--c-blue);
+}
+
+[data-colour='yellow'] {
+  background: var(--c-yellow);
+}
+
+[data-colour='green'] {
+  background: var(--c-green);
+}
+
+[data-colour='pink'] {
+  background: var(--c-pink);
+}
+
+[data-colour='ink'] {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+[data-colour='white'] {
+  background: var(--c-white);
+}
+
+[data-colour='stage'] {
+  background: var(--c-stage);
+}
+
+/* Pressable: a pill to hold. */
+
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.holdMe {
+  position: relative;
+  width: 360px;
+  height: 120px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-orange);
+  font-weight: 500;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform var(--d-120) linear;
+}
+
+.holdMe::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  content: '';
+  opacity: 0.6;
+  transition: opacity var(--d-120) linear;
+}
+
+.holdMe[data-hovered] {
+  transform: translateY(var(--hover-lift));
+  transition-duration: var(--d-0);
+}
+
+.holdMe[data-hovered]::after {
+  opacity: 1;
+}
+
+.holdMe[data-pressed] {
+  transform: scale(0.96);
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.holdMe[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.holdMe[data-disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dot {
+  position: absolute;
+  width: var(--dot);
+  height: var(--dot);
+  margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
+  border-radius: 50%;
+  background: var(--c-ink);
+  pointer-events: none;
+  animation: fly var(--d-240) var(--ease-exit) forwards;
+}
+
+@keyframes fly {
+  to {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(24px) rotate(calc(var(--turn) * -1));
+  }
+}
+
+/* Canvas press: a mini grid. */
+
+.sheet {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.meant {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--c-ink);
+  animation: meant var(--d-120) var(--ease-settle);
+}
+
+@keyframes meant {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(6, 112px);
+  gap: var(--gap-cell);
+  user-select: none;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--r-cell);
+  background: var(--c-veil);
+  font-family: var(--f-mono);
+  font-size: 14px;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.cell[aria-selected='true'] {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+.cellEdit {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  animation: fade var(--d-120) var(--ease-settle);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 160px;
+  padding: 4px;
+  border-radius: var(--r-small);
+  background: var(--c-white);
+  box-shadow: var(--shadow-lift);
+  animation: open var(--d-120) var(--ease-settle);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.menuRow {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-cell);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuRow[data-hovered],
+.menuRow[data-focus-visible] {
+  background: var(--c-stage);
+}
+
+/* Layer: cards that stack. */
+
+.layers {
+  position: absolute;
+  inset: 0;
+}
+
+.opener {
+  padding: var(--pad-pill);
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.layers > .opener {
+  position: absolute;
+  top: 200px;
+  left: 160px;
+}
+
+.opener[data-pressed] {
+  transform: scale(0.96);
+}
+
+.opener[data-focus-visible],
+.opener:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.layerCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+  width: 360px;
+  height: 200px;
+  padding: var(--pad-toy);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow-lift);
+  transform: translate(var(--x), var(--y));
+  animation: layer-open var(--d-120) var(--ease-settle);
+  transition: opacity var(--d-120) linear;
+}
+
+.layerCard[data-colour='paper'] {
+  background: var(--c-card);
+}
+
+.layerCard .opener {
+  justify-self: start;
+}
+
+.layerCard[data-colour='ink'] .opener {
+  background: var(--c-orange);
+  color: var(--c-white);
+}
+
+@keyframes layer-open {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 8px)) scale(0.96);
+  }
+}
+
+.layerCard[data-below] {
+  opacity: 0.6;
+}
+
+.layerCard[data-closing] {
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) scale(0.98);
+  transition:
+    opacity var(--d-80) var(--ease-exit),
+    transform var(--d-80) var(--ease-exit);
+}
+
+.layerName {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.layerField {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-white);
+  font: inherit;
+  outline: none;
+}
+
+.layerField:focus {
+  border-color: var(--c-ink);
+}
+
+/* Placement: a frame to drag a button around in. */
+
+.frame {
+  position: relative;
+  width: 720px;
+  height: 400px;
+  border: 1.5px dashed var(--c-edge);
+  border-radius: var(--r-box);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.world {
+  position: relative;
+  width: 1440px;
+  height: 960px;
+  background-image: var(--dots);
+  background-size: 24px 24px;
+}
+
+.anchorPill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-weight: 500;
+  line-height: var(--lh-pill);
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.anchorPill[data-dragging] {
+  cursor: grabbing;
+}
+
+.pop,
+.ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 96px;
+  border-radius: var(--r-small);
+  pointer-events: none;
+}
+
+.pop {
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  padding: 0 var(--pad-toy);
+  background: var(--c-white);
+  box-shadow: var(--shadow-lift);
+}
+
+.popHint {
+  color: var(--c-ink-3);
+  font-size: 13px;
+}
+
+.ghost {
+  z-index: 3;
+  border: 1.5px dashed var(--c-ink-3);
+  opacity: 0;
+  transition: opacity var(--d-120) var(--ease-settle);
+}
+
+.ghost[data-on] {
+  opacity: 0.5;
+}
+
+.arrow {
+  position: absolute;
+  left: var(--arrow, 50%);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: var(--c-white);
+  rotate: 45deg;
+}
+
+.pop[data-side='top'] .arrow {
+  bottom: -8px;
+}
+
+.pop[data-side='bottom'] .arrow {
+  top: -8px;
+}
+
+.pop[data-side='left'] .arrow,
+.pop[data-side='right'] .arrow {
+  display: none;
+}

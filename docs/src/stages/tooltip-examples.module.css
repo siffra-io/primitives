@@ -1,0 +1,72 @@
+/* Tooltip's small examples. */
+
+.bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-rest);
+}
+
+.mark,
+.q {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.mark[data-hovered],
+.q:hover {
+  background: var(--c-veil);
+}
+
+.mark:focus-visible,
+.q:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.help {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.q {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--c-edge);
+  font-size: 13px;
+}
+
+.tip {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-size: 13px;
+  white-space: pre;
+  pointer-events: none;
+  transition: opacity var(--d-80) var(--ease-exit);
+}
+
+.tip[data-state='open'] {
+  opacity: 1;
+  transition: opacity var(--d-120) var(--ease-settle);
+}
+
+.tip[data-instant] {
+  transition: none;
+}

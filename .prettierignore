@@ -1,2 +1,5 @@
 pnpm-lock.yaml
 dist/
+docs/dist/
+docs/test-results/
+docs/playwright-report/

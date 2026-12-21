@@ -1,0 +1,121 @@
+/* Search field: a white pill on the yellow stage, the matches under it. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 96px var(--in-stage) var(--in-stage);
+}
+
+.fieldWrap {
+  position: relative;
+  width: min(520px, 100%);
+}
+
+.field {
+  width: 100%;
+  height: 76px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 26px;
+  outline: none;
+  box-shadow: var(--shadow-rest);
+}
+
+.field:focus-visible {
+  box-shadow: var(--ring);
+}
+
+/* The cleared text, wiped away right to left (80 ms, glide). */
+.wipe {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  color: var(--c-ink);
+  font-size: 26px;
+  line-height: 76px;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+}
+
+.wipe[data-wiping] {
+  animation: wipe var(--d-80) var(--ease-glide);
+}
+
+@keyframes wipe {
+  from {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+}
+
+.results {
+  position: relative;
+  width: min(472px, 100%);
+  height: clamp(40px, calc(var(--shown) * 40px), 320px);
+  overflow: hidden auto;
+  outline: none;
+  scrollbar-width: none;
+}
+
+.row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--c-ink);
+  font-size: 22px;
+  line-height: 40px;
+  transform: translateY(calc(var(--at) * 40px));
+  transition:
+    transform var(--d-120) var(--ease-exit),
+    opacity var(--d-120) var(--ease-exit);
+}
+
+/* What no longer matches fades where it stands (120 ms, exit): it does not move. */
+.row[data-out] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.row b {
+  font-weight: 700;
+}
+
+/* Into the list: the highlight drops in (80 ms, glide). */
+.row[data-active] {
+  background: var(--c-ink);
+  color: var(--c-white);
+  animation: drop var(--d-80) var(--ease-glide);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.none {
+  margin: 0;
+  padding: 0 16px;
+  color: var(--c-ink-2);
+  font-size: 18px;
+  line-height: 40px;
+}

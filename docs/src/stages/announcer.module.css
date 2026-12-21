@@ -1,0 +1,97 @@
+/* Announcer: buttons, and a speech bubble showing what a screen reader hears. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 0 var(--in-stage) 0 64px;
+  color: var(--c-ink);
+}
+
+.buttons {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-rest);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.button[data-assertive] {
+  background: var(--c-orange);
+}
+
+.button[data-pressed] {
+  transform: scale(0.96);
+}
+
+.button[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.bubbleArea {
+  display: grid;
+  gap: 40px;
+  align-content: center;
+  justify-items: start;
+  min-height: 240px;
+}
+
+/* Each message is a new bubble: it rises 8 px and fades in, 120 ms. */
+.bubble {
+  margin: 0;
+  padding: 20px 28px;
+  border-radius: 24px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-serif);
+  font-size: 44px;
+  line-height: 1.1;
+  box-shadow: var(--shadow-lift);
+  animation: bubble-in var(--d-120) var(--ease-settle);
+  opacity: 0;
+  transition: opacity var(--d-600) var(--ease-exit);
+}
+
+.bubble[data-shown] {
+  opacity: 1;
+  transition: none;
+}
+
+/* An assertive one pushes in a touch faster. */
+.bubble[data-assertive] {
+  background: var(--c-orange);
+  color: var(--c-ink);
+  animation-duration: var(--d-80);
+  animation-timing-function: var(--ease-glide);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.meta {
+  margin: 0;
+  color: var(--c-ink-2);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

@@ -2,7 +2,7 @@
   "name": "@siffralabs/primitives",
   "version": "0.1.0",
   "description": "Behaviour without looks: press, drag, layers, placement, list keys, text edit and more, with Solid bindings.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "repository": {
@@ -22,12 +22,16 @@
     "!src/**/*.test.ts"
   ],
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p docs/tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "docs": "pnpm --filter @siffralabs/primitives-docs dev",
+    "docs:build": "pnpm --filter @siffralabs/primitives-docs build",
+    "docs:check": "pnpm --filter @siffralabs/primitives-docs check",
+    "docs:check:timing": "SOLID_TIMING=1 pnpm --filter @siffralabs/primitives-docs check --workers=1"
   },
   "peerDependencies": {
     "solid-js": "2.0.3"
