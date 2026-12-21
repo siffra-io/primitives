@@ -2,7 +2,7 @@
   "name": "@siffralabs/primitives",
   "version": "0.1.0",
   "description": "Behaviour without looks: press, drag, layers, placement, list keys, text edit and more, with Solid bindings.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "repository": {

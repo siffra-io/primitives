@@ -264,3 +264,7 @@ pnpm install
 pnpm exec playwright install chromium   # once: the tests run in a real browser
 pnpm check                              # type check, lint, tests
 ```
+
+## License
+
+MIT, see `LICENSE`.
