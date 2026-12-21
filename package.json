@@ -26,7 +26,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "solid-js": "2.0.3"
