@@ -29,3 +29,5 @@ jobs:
       - run: pnpm lint
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
+      # The docs site's checks: each page's keyboard path and its demo's main interaction.
+      - run: pnpm docs:check

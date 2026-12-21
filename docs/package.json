@@ -1,0 +1,24 @@
+{
+  "name": "@siffralabs/primitives-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:checks": "vite build --mode checks",
+    "preview": "vite preview",
+    "check": "playwright test -c playwright.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@siffralabs/primitives": "workspace:*",
+    "@solidjs/web": "2.0.3",
+    "solid-js": "2.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@solidjs/vite-plugin": "3.0.1",
+    "vite": "^8.3.5"
+  }
+}

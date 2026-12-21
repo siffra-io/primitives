@@ -1,0 +1,364 @@
+/* The site's frame: nav, page head, stage, examples, reference, footer. */
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px 48px;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  height: 112px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.wordmark {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.navLink:hover,
+.footer a:hover,
+.nav .ink a:hover {
+  text-decoration: underline;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+.ink {
+  color: var(--c-ink);
+}
+
+.outline {
+  padding: var(--pad-pill);
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+}
+
+/* Page head (P2 1-2). */
+
+.head {
+  display: grid;
+  /* A one-word name wider than the column (Announcer) pushes the lede along instead of running under it. */
+  grid-template-columns: minmax(472px, min-content) minmax(0, 480px) auto;
+  gap: 0;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.title {
+  margin: 0;
+  padding-right: 24px;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 180px;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 40px 40px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--c-ink-2);
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.badge {
+  padding: var(--pad-pill);
+  border: 1px solid var(--c-edge);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+/* Stage (P2 3-6). */
+
+.stage {
+  position: relative;
+  height: 600px;
+  border-radius: var(--r-stage);
+  background: var(--c-stage);
+  overflow: hidden;
+}
+
+.try {
+  position: absolute;
+  top: 24px;
+  left: var(--in-stage);
+  z-index: 2;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+.demoArea {
+  position: absolute;
+  inset: 0;
+}
+
+.log {
+  position: absolute;
+  top: 24px;
+  right: var(--in-stage);
+  z-index: 3;
+  display: grid;
+  width: var(--w-log);
+  min-height: 120px;
+  align-content: start;
+  padding: var(--pad-log);
+  border-radius: var(--r-log);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: var(--lh-small);
+  pointer-events: none;
+}
+
+.logTitle,
+.logQuiet {
+  opacity: 0.5;
+}
+
+.log [data-warn] {
+  color: var(--c-orange);
+}
+
+.modes,
+.chips {
+  position: absolute;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.modes {
+  left: var(--in-stage);
+}
+
+.chips {
+  right: var(--in-stage);
+}
+
+.pill,
+.chip {
+  border: 1px solid var(--c-edge);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--d-80) var(--ease-glide);
+}
+
+.pill {
+  padding: var(--pad-pill);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.chip {
+  padding: var(--pad-chip);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+.pill[aria-pressed='true'],
+.chip[aria-pressed='true'] {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.pill[data-hovered],
+.chip[data-hovered] {
+  border-color: var(--c-ink);
+}
+
+.pill[data-pressed],
+.chip[data-pressed] {
+  transform: scale(0.96);
+}
+
+.pill[data-focus-visible],
+.chip[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+/* More ways to use it, Reference. */
+
+.part {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-ink);
+}
+
+.partTitle {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  margin: 0 0 24px;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.example {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 240px;
+  padding: var(--pad-toy);
+  border-radius: var(--r-box);
+  background: var(--c-stage);
+}
+
+.exampleTitle {
+  margin: 0 0 16px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.exampleBody {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.snippet {
+  margin: 0 0 24px;
+  padding: var(--pad-snippet);
+  border-radius: var(--r-log);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: var(--lh-code);
+  white-space: pre-wrap;
+}
+
+.dim {
+  opacity: 0.5;
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 24px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: var(--pad-cell);
+  border-top: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+.name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.code {
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  gap: 48px;
+  margin-top: 96px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+
+@media (width < 1100px) {
+  .page {
+    padding: 0 16px 32px;
+  }
+
+  .head,
+  .refGrid,
+  .examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    font-size: 96px;
+  }
+
+  .lede {
+    margin: 16px 0 0;
+  }
+
+  .badges {
+    margin-top: 16px;
+  }
+
+  .log {
+    display: none;
+  }
+}

@@ -1,0 +1,170 @@
+/* List keys: a list and a grid side by side on the stage colour; one ink highlight per pane. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--in-stage);
+}
+
+.pane {
+  display: grid;
+  gap: 12px;
+  width: min(360px, 100%);
+}
+
+.paneName {
+  color: var(--c-ink-3);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.paneName em {
+  font-style: normal;
+  opacity: 0.7;
+  text-transform: none;
+}
+
+.list,
+.grid {
+  position: relative;
+  isolation: isolate;
+  outline: none;
+  border-radius: var(--r-small);
+}
+
+.list {
+  display: grid;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.item {
+  position: relative;
+  padding: 0 18px;
+  border-radius: 12px;
+  color: var(--c-ink);
+  font-size: 20px;
+  line-height: 44px;
+  outline: none;
+  cursor: default;
+  user-select: none;
+  transition: color var(--d-80) linear;
+}
+
+.grid .item {
+  padding: 0;
+  text-align: center;
+}
+
+.item[data-active] {
+  color: var(--c-white);
+}
+
+.item[aria-disabled='true'] {
+  color: var(--c-ink-3);
+  opacity: 0.55;
+}
+
+.item i {
+  font-style: normal;
+}
+
+.grid .item i {
+  display: none;
+}
+
+/* The one highlight: it glides 80 ms (keyboard motion never over 80 ms). */
+.light {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  background: var(--c-ink);
+  opacity: 0;
+  transition:
+    transform var(--d-80) var(--ease-glide),
+    width var(--d-80) var(--ease-glide),
+    opacity var(--d-80) linear;
+}
+
+.light[data-on] {
+  opacity: 1;
+}
+
+/* Past an end: no glide, it fades out and in where it came round. */
+.light[data-wrapped] {
+  transition: none;
+  animation: wrap var(--d-80) linear;
+}
+
+@keyframes wrap {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Nowhere to go: the highlight nudges the way it was going (`translate`, so its place stays). */
+.light[data-bump] {
+  animation: bump var(--d-160) var(--ease-settle);
+}
+
+.light[data-bump='down'] {
+  --bump: 0 4px;
+}
+
+.light[data-bump='up'] {
+  --bump: 0 -4px;
+}
+
+.light[data-bump='right'] {
+  --bump: 4px 0;
+}
+
+.light[data-bump='left'] {
+  --bump: -4px 0;
+}
+
+@keyframes bump {
+  40% {
+    translate: var(--bump);
+  }
+}
+
+/* What has been typed, until a second passes. */
+.typed {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  padding: var(--pad-chip);
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+@media (width <= 760px) {
+  .stage {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

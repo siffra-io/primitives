@@ -254,8 +254,9 @@ const search = createSearchField(() => ({ onSearch: setQuery }));
 
 ## Docs
 
-A docs site with one page per primitive (a demo to play with, then its options, attributes and keys) comes to
-this repo before it goes public.
+`docs/` is the docs site: one page per primitive, a demo to play with, then its options, attributes and keys.
+Run it with `pnpm docs`; `pnpm docs:check` runs its Playwright checks against the built site. Once the repo is
+public, it is published on GitHub Pages.
 
 ## Development
 
@@ -263,4 +264,5 @@ this repo before it goes public.
 pnpm install
 pnpm exec playwright install chromium   # once: the tests run in a real browser
 pnpm check                              # type check, lint, tests
+pnpm docs:check                         # the docs site's checks
 ```

@@ -1,0 +1,193 @@
+/* Toggle: switches and a parent checkbox on orange, and a drawer. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 96px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 112px var(--in-stage) var(--in-stage);
+  color: var(--c-ink);
+}
+
+.column {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.switch,
+.check,
+.disclosure {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--c-ink);
+  font-family: var(--f-serif);
+  font-size: 34px;
+  line-height: 60px;
+  cursor: pointer;
+  outline: none;
+}
+
+.switch[data-focus-visible],
+.check[data-focus-visible],
+.disclosure[data-focus-visible] {
+  box-shadow: var(--ring);
+}
+
+.track {
+  position: relative;
+  width: 112px;
+  height: 60px;
+  border-radius: 999px;
+  background: var(--c-veil-2);
+  transition: background-color var(--d-160) var(--ease-settle);
+}
+
+.switch[data-state='on'] .track {
+  background: var(--c-ink);
+}
+
+/* The knob slides 160 ms and squashes 10% mid-way. */
+.knob {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-white);
+  transition: transform var(--d-160) var(--ease-settle);
+  animation: squash-off var(--d-160) var(--ease-settle);
+}
+
+.switch[data-state='on'] .knob {
+  background: var(--c-orange);
+  transform: translateX(52px);
+  animation-name: squash-on;
+}
+
+@keyframes squash-on {
+  50% {
+    scale: 1.1 0.9;
+  }
+}
+
+@keyframes squash-off {
+  50% {
+    scale: 1.1 0.9;
+  }
+}
+
+.switch[data-pressed] .knob {
+  scale: 1.06 0.94;
+}
+
+.box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 34px;
+  border: 3px solid var(--c-ink);
+  border-radius: 12px;
+}
+
+.check[data-state='on'] .box,
+.check[data-state='mixed'] .box {
+  background: var(--c-ink);
+}
+
+.tick {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--c-orange);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity var(--d-120) var(--ease-settle);
+}
+
+.check[data-state='on'] .tick {
+  opacity: 1;
+}
+
+/* Mixed: the dash draws in, 120 ms. */
+.dash {
+  position: absolute;
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-orange);
+  transform: scaleX(0);
+  transition: transform var(--d-120) var(--ease-settle);
+}
+
+.check[data-state='mixed'] .dash {
+  transform: scaleX(1);
+}
+
+.check[data-pressed] .box {
+  transform: scale(0.96);
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform var(--d-200) var(--ease-settle);
+}
+
+.disclosure[data-state='open'] .chevron {
+  transform: rotate(90deg);
+}
+
+/* The drawer: opens 200 ms (settle), closes 120 ms (exit). */
+.drawer {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  width: 280px;
+  padding: 16px 20px;
+  border-radius: var(--r-panel);
+  background: var(--c-card);
+  font-size: 15px;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transform: translateY(-8px) scaleY(0.9);
+  transform-origin: top;
+  pointer-events: none;
+  transition:
+    opacity var(--d-120) var(--ease-exit),
+    transform var(--d-120) var(--ease-exit);
+}
+
+.drawer p {
+  margin: 0;
+}
+
+.drawer[data-state='open'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-duration: var(--d-200);
+  transition-timing-function: var(--ease-settle);
+}
+
+@media (width <= 760px) {
+  .stage {
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 72px;
+  }
+}

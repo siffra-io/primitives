@@ -1,0 +1,156 @@
+/* List keys' small examples. */
+
+.toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--c-card);
+  box-shadow: var(--shadow-rest);
+}
+
+.tool {
+  padding: var(--pad-chip);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.tool[data-active]:focus-visible {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.under {
+  display: grid;
+  gap: 8px;
+  width: 240px;
+}
+
+.field {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-white);
+  font: inherit;
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--c-ink);
+}
+
+.rows {
+  display: grid;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.row {
+  padding: 0 16px;
+  border-radius: 10px;
+  line-height: 32px;
+}
+
+.row[aria-selected='true'] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  gap: 8px;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--c-veil);
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.swatch:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.swatch[data-colour='orange'] {
+  background: var(--c-orange);
+}
+
+.swatch[data-colour='yellow'] {
+  background: var(--c-yellow);
+}
+
+.swatch[data-colour='green'] {
+  background: var(--c-green);
+}
+
+.swatch[data-colour='blue'] {
+  background: var(--c-blue);
+}
+
+.swatch[data-colour='pink'] {
+  background: var(--c-pink);
+}
+
+.swatch[data-colour='ink'] {
+  background: var(--c-ink);
+}
+
+.swatch[data-colour='stage'] {
+  background: var(--c-stage);
+}
+
+.swatch[data-colour='paper'] {
+  background: var(--c-paper);
+}
+
+.month {
+  display: grid;
+  gap: 8px;
+}
+
+.monthName {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--c-ink-3);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  gap: 2px;
+}
+
+.days > :first-child {
+  grid-column-start: var(--offset);
+}
+
+.day {
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.day[aria-selected='true'] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.day:focus-visible {
+  box-shadow: var(--ring);
+}
