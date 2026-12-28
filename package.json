@@ -34,7 +34,7 @@
     "docs:check:timing": "SOLID_TIMING=1 pnpm --filter @siffralabs/primitives-docs check --workers=1"
   },
   "peerDependencies": {
-    "solid-js": "2.0.3"
+    "solid-js": "2.0.6"
   },
   "peerDependenciesMeta": {
     "solid-js": {
@@ -51,7 +51,7 @@
     "globals": "^17.13.0",
     "playwright": "1.63.0",
     "prettier": "^3.9.10",
-    "solid-js": "2.0.3",
+    "solid-js": "2.0.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vitest": "5.0.5"
